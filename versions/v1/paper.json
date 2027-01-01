@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 68885,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "801e00fab4b209c32477aee924029b362305436cfec08bd0e15af29424d1d053",
+      "sha256": "801e00fab4b209c32477aee924029b362305436cfec08bd0e15af29424d1d053"
+    },
+    "source": {
+      "bytes": 5348,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "427076b39d93586f167b6bb9358a03a1773c9264587c45a68734589560f3cf91",
+      "sha256": "427076b39d93586f167b6bb9358a03a1773c9264587c45a68734589560f3cf91"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Extending the line count of Faber (2005, Theorem 3(a)), we answer Open problem 3 of Huczynska, Klawuhn and Paterson (arXiv:2510.04675v2, §5, p. 34) by showing that the mean non-hitting index divided by q(q−1)/2 tends to 2/e for uniform (q+1)-sets and uniform functions. In any projective plane of order q, we condition on the numbers of other chosen points on the lines through a marked point. The function mean is the largest conditional mean. The second largest is smaller by (1−1/q)^(q−2), whereas the uniform subset mean falls short by q/(2e)+O(1).",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "e547c1ae2d1f8e4e3530246986e203312d3d36f9",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/e547c1ae2d1f8e4e3530246986e203312d3d36f9/D5/S3/Geometry/FiniteGeometry/HKPOpenProblem3.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 68885,
+      "sha256": "801e00fab4b209c32477aee924029b362305436cfec08bd0e15af29424d1d053",
+      "url": "/api/v1/collected-papers/huczynska-klawuhn-paterson-2025-open-problem-3/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-31T21:51:33.052575552Z",
+    "record": "huczynska-klawuhn-paterson-2025-open-problem-3",
+    "repository_name": "10.5281-zenodo.25850458-extending-faber-s-line-count-to-huczynska-klawuhn-and-paterson-s-mean-non",
+    "source": {
+      "bytes": 5348,
+      "sha256": "427076b39d93586f167b6bb9358a03a1773c9264587c45a68734589560f3cf91",
+      "url": "/api/v1/collected-papers/huczynska-klawuhn-paterson-2025-open-problem-3/files/source?version=1"
+    },
+    "title": "Extending Faber's line count to Huczynska, Klawuhn and Paterson's mean non-hitting problem",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-31T21:51:33.052575552Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "huczynska-klawuhn-paterson-2025-open-problem-3"
+  }
+}

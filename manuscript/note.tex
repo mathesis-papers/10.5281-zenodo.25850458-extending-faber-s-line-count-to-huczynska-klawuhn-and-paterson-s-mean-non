@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Extending Faber's line count to Huczynska, Klawuhn and Paterson's mean non-hitting problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite projective planes; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Extending Faber's line count to Huczynska, Klawuhn and Paterson's mean non-hitting problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Extending the line count of Faber (2005, Theorem~3(a)), we answer
+Open problem 3 of Huczynska, Klawuhn and Paterson (arXiv:2510.04675v2,
+\S5, p.~34) by showing that the mean non-hitting index divided by
+$q(q-1)/2$ tends to $2/e$ for uniform $(q+1)$-sets and uniform functions.
+In any projective plane of order $q$, we condition on the numbers of
+other chosen points on the lines through a marked point.
+The function mean is the largest conditional mean.
+The second largest is smaller by $(1-1/q)^{q-2}$, whereas the uniform
+subset mean falls short by $q/(2e)+O(1)$.
+\end{abstract}
+
+\section{The question and the extremal configurations}
+Huczynska, Klawuhn and Paterson report a mean close to $0.735q(q-1)/2$
+in experiments with random $(q+1)$-sets in the projective plane
+$\mathrm{PG}(2,q)$. They ask \cite[\S5, Open problem 3, p.~34]{HKP}
+\begin{quote}
+``We ask whether there is a constant $C$ such that the expected value
+of the non-hitting index is $Cq(q-1)/2$ as $q\to\infty$ and what its
+value is. This question can also be asked for the sets $S_f$, i.e.\ for
+functions from $\mathbb F_q$ to $\mathbb F_q$, and it looks like the
+constant is the same.''
+\end{quote}
+The answer is yes, with $C=2/e\approx0.73576$. The difference between
+the models becomes visible if we mark one chosen point $O$ and group
+the other points by the lines joining them to $O$.
+
+We use Li and Pott's terminology \cite[Definition 1.3, p.~2]{LP} for
+$(q+1)$-sets $D$ in any projective plane of order $q$. The non-hitting
+index $u_0(D)$ counts lines disjoint from $D$. An \emph{internal nucleus}
+is a point $O\in D$ such that each line through $O$ contains at most one
+other point of $D$. The plane has $q^2+q+1$ points and as many lines,
+$q+1$ points per line and $q+1$ lines per point. Two distinct points
+determine one line and two distinct lines meet in one point.
+
+\begin{theorem}\label{thm:conditional}
+In a projective plane of order $q\ge2$, fix a point $O$ and number the
+lines through it from $1$ to $q+1$. Given nonnegative integers $m_i$
+summing to $q$, choose $D$ uniformly among sets consisting of $O$ and
+$m_i$ further points on line $i$ for each $i$. The mean number of lines
+disjoint from $D$ is
+\[
+ M(m)=q^2\prod_{i=1}^{q+1}(1-m_i/q).
+\]
+Its maximum $B=q^2(1-1/q)^q$ occurs exactly when all $m_i\le1$.
+Otherwise
+\[
+ M(m)\le B-(1-1/q)^{q-2},
+\]
+with equality exactly for permutations of $(2,0,0,1,\ldots,1)$
+with $q-2$ ones.
+\end{theorem}
+
+\begin{proof}
+Deleting $O$ from its $q+1$ lines partitions the other points into
+classes of size $q$. Each admissible set corresponds to one tuple of
+subsets of sizes $m_i$, so we choose these subsets independently and
+uniformly. Each of the $q^2$ lines avoiding $O$ meets each class once.
+It misses the chosen points with probability $\prod_i(1-m_i/q)$.
+Summing gives $M(m)$. In $\mathrm{PG}(2,q)$, two positive counts
+$a+b=q$ give $M=ab$, as in Huczynska, Klawuhn and Paterson
+\cite[Construction 4.5 and Theorem 4.6, p.~25]{HKP}.
+
+If a count $a\ge2$ occurs, some count is zero. Replacing $(a,0)$ by
+$(a-1,1)$ increases the product of their two factors by
+$(1-(a-1)/q)(1-1/q)-(1-a/q)=(a-1)/q^2$.
+The other factors are positive since the remaining counts sum to $q-a<q$.
+Each move fills one empty class. We finish with $q$ ones and one zero,
+so just before the last move we have $2,0,0$ and $q-2$ ones.
+That move raises the mean by $(1-1/q)^{q-2}$, even for $q=2$.
+Strict increase at each step proves both equality claims.
+\end{proof}
+
+\section{The two sampling laws}
+For prime powers $q$, the vertical point at infinity is an internal
+nucleus of the graph augmented by that point
+\cite[Result 1.5, p.~3]{LP}, \cite[p.~2]{HKP}. The function mean thus
+attains the maximum in Theorem~\ref{thm:conditional}. See
+Section~\ref{sec:earlier} for alternative derivations.
+
+\begin{corollary}\label{cor:means}
+Let $q$ be a prime power, $N=q^2+q+1$, and $D$ a uniform
+$(q+1)$-subset of $\mathrm{PG}(2,q)$. For a uniform map
+$f:\mathbb F_q\to\mathbb F_q$, let
+$S_f=\{[x:f(x):1]\mid x\in\mathbb F_q\}\cup\{[0:1:0]\}$.
+The respective mean numbers $A_q,B_q$ of lines disjoint from $D,S_f$
+satisfy
+\[
+ A_q=N\,\frac{\binom{q^2}{q+1}}{\binom{N}{q+1}},
+ \qquad B_q=q^2(1-1/q)^q,\qquad A_q<B_q.
+\]
+As $q\to\infty$ through prime powers, both means divided by $q(q-1)/2$
+tend to $2/e$, and $B_q-A_q=q/(2e)+O(1)$.
+\end{corollary}
+
+\begin{proof}
+Each line has $q^2$ points in its complement. Counting subsets there
+and summing over lines gives $A_q$. Through $O=[0:1:0]$, the line at
+infinity contains no other point of $S_f$ and each vertical contains
+one independent uniform affine point. Theorem~\ref{thm:conditional}
+gives $B_q$. Now mark a uniform point of $D$. Each marked set has
+probability $1/((q+1)\binom N{q+1})$, so conditioning on the mark and
+counts gives the uniform law of Theorem~\ref{thm:conditional}. Thus $A_q$
+averages the conditional means. Collinear sets occur with positive
+probability and have conditional mean zero
+\cite[Result~1.7(1), p.~3]{LP}, proving $A_q<B_q$.
+
+Cancelling the initial factor $q^2/N$ in the binomial ratio gives
+$A_q=q^2\prod_{j=0}^{q-1}\frac{q^2-1-j}{q^2+q-j}$.
+Dividing each factor by $(q-1)/q$ gives
+\[
+ \frac{A_q}{B_q}=\prod_{j=0}^{q-1}(1-d_j),
+ \qquad d_j=\frac{j}{(q-1)(q^2+q-j)}.
+\]
+Since $\sum_{j=0}^{q-1}j=q(q-1)/2$, bounding the denominators gives
+\[
+ \frac{q}{2(q^2+q)}\le s:=\sum_{j=0}^{q-1}d_j\le\frac{q}{2(q^2+1)}.
+\]
+The product lies between $1-s$ (by induction) and $e^{-s}$ (since
+$1-t\le e^{-t}$). Thus $1-A_q/B_q=s+O(s^2)=1/(2q)+O(q^{-2})$.
+Finally $q\log(1-1/q)=-1+O(q^{-1})$, so $B_q=q^2/e+O(q)$.
+Multiplication gives the stated gap, and both normalized limits follow.
+\end{proof}
+
+\section{Earlier expectation formulas}\label{sec:earlier}
+If each point is chosen independently with probability $p$, Nagy and Weiner's
+calculation \cite[proof of Theorem 2.4, p.~5]{NW} gives $N(1-p)^{q+1}$
+missed lines on average. Conditioning on the size
+and dividing by $(1-p)^N$ for $0<p<1$ gives a polynomial in
+$t=p/(1-p)$. The coefficient of $t^{q+1}$ is both
+$\binom N{q+1}A_q$ and $N\binom{q^2}{q+1}$.
+
+A line missing $S_f$ has a unique equation $Y=aX+bZ$. Thus $u_0(S_f)$
+counts pairs $(a,b)$ outside the lines $b=-xa+f(x)$, one per finite
+slope with independent uniform intercepts. Adding the vertical $a=c$
+is dual to adjoining $[1:c:0]$ in Li and Pott's $DK(f,c)$
+\cite[Proposition 4.3, p.~13]{LP}, since $Y=aX+bZ$ contains this point
+exactly when $a=c$. For the general duality see Blokhuis and Mazzocca
+\cite[p.~2]{BM} ($q>2$) and Li and Pott \cite[Lemma~4.1, p.~13]{LP}.
+For $c$ uniform and independent of $f$, each uncovered point
+survives with probability $1-1/q$. Hence the expected number left is
+$(1-1/q)B_q$. Subtracting Faber's expected union size
+\cite[Theorem 3(a), p.~3]{F} from $q^2$ gives $q^2(1-1/q)^{q+1}$
+for the same count, recovering $B_q$.
+
+Ouimet's comparison of hypergeometric and multinomial masses
+\cite[Theorem 1, (2.2), p.~3]{O} also implies the gap estimate.
+After cancellation, $A_q/q^2$ and $B_q/q^2$ are the probabilities
+of $q$ successes in $q$ draws without and with replacement, respectively,
+from $L=q(q+1)$ items with success fraction $p=1-1/q$.
+For counts $(q,0)$ and proportions $(p,1-p)$, $q/p\le L/2$ for $q\ge3$,
+so one may take $\gamma=1/2$. The first term in the log ratio is
+$\binom q2(1-1/p)/L=-1/(2(q+1))$.
+The second is $O(q^3|1-p^{-2}|/L^2)$ and the remainder is
+$O(q^4/L^3)$, both $O(q^{-2})$. Exponentiation gives the same comparison.
+
+\paragraph{Verification.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/e547c1ae2d1f8e4e3530246986e203312d3d36f9/D5/S3/Geometry/FiniteGeometry/HKPOpenProblem3.lean}{\texttt{HKPOpenProblem3.lean}},
+\texttt{exactMeans} gives the finite means in Corollary~\ref{cor:means}
+and \texttt{openProblem3} gives both limits for families of finite fields
+whose orders tend to infinity.
+The graph count in Lean reuses the affine coordinates and incidence lemmas
+from our \href{https://github.com/the-omega-institute/trureturing/blob/e547c1ae2d1f8e4e3530246986e203312d3d36f9/D5/S3/Geometry/FiniteGeometry/CrupiFicarra52.lean}{\mbox{blocking-set formalization}}
+\cite[Formal verification, p.~4]{MZ}.
+Both means use the uniform law in Schroeder's
+\href{https://github.com/the-omega-institute/trureturing/blob/e547c1ae2d1f8e4e3530246986e203312d3d36f9/D5/S3/Arith/Congruence/ConditionalComparison/FiniteProbability.lean}{\texttt{FiniteProbability.lean}}
+\cite[Lean supplement, \texttt{formal/Erdos7}]{S}.
+The conditional bounds, strict comparison
+and gap estimate have written proofs above. Exhaustive enumeration
+for \mbox{$q=2,3,5$} confirms the means and both equality cases.
+This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt plus 0.5pt minus 1pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{BM} A. Blokhuis and F. Mazzocca, \emph{The Finite Field Kakeya Problem},
+Building Bridges (2008), 205--218.
+\href{https://doi.org/10.1007/978-3-540-85221-6_6}{doi:10.1007/978-3-540-85221-6\_6}.
+\href{https://arxiv.org/abs/0911.4370v1}{arXiv:0911.4370v1}.
+\bibitem{F} X.~W.~C. Faber, \emph{On the Finite Field Kakeya Problem in Two Dimensions},
+J. Number Theory \textbf{124} (2007), 248--257.
+\href{https://doi.org/10.1016/j.jnt.2006.09.009}{doi:10.1016/j.jnt.2006.09.009}.
+\href{https://arxiv.org/abs/math/0510356v1}{arXiv:math/0510356v1} (2005).
+\bibitem{HKP} S. Huczynska, L. Klawuhn and M.~B. Paterson,
+\emph{The Intersection Distribution: New Results and Perspectives},
+\href{https://arxiv.org/abs/2510.04675v2}{arXiv:2510.04675v2} (2025).
+Finite Fields Appl. \textbf{114} (2026), 102828.
+\href{https://doi.org/10.1016/j.ffa.2026.102828}{doi:10.1016/j.ffa.2026.102828}.
+\bibitem{LP} S. Li and A. Pott,
+\emph{Intersection distribution, non-hitting index and Kakeya sets in affine planes},
+Finite Fields Appl. \textbf{66} (2020), 101691.
+\href{https://doi.org/10.1016/j.ffa.2020.101691}{doi:10.1016/j.ffa.2020.101691}.
+\href{https://arxiv.org/abs/2003.06678v2}{arXiv:2003.06678v2}.
+\bibitem{NW} Z.~L. Nagy and Z. Weiner, \emph{Balanced intersection size distributions in finite geometries and vector spaces},
+\href{https://arxiv.org/abs/2605.23644v2}{arXiv:2605.23644v2} (2026).
+\bibitem{O} F. Ouimet, \emph{On the Le Cam distance between multivariate hypergeometric and multivariate normal experiments},
+\href{https://arxiv.org/abs/2107.11565v3}{arXiv:2107.11565v3} (2021).
+\href{https://doi.org/10.1007/s00025-021-01575-3}{doi:10.1007/s00025-021-01575-3}.
+\bibitem{MZ} H. Ma and W. Zhang,
+\emph{Counting large blocking sets in Crupi and Ficarra's question by extending a construction recorded by Holder},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25615467}{doi:10.5281/zenodo.25615467}.
+\bibitem{S} M. Schroeder,
+\emph{Noncoverage for Distinct Odd Moduli with at Most Three Prime Divisors},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.22760638}{doi:10.5281/zenodo.22760638}.
+\end{thebibliography}
+\endgroup
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
